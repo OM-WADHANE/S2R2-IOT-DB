@@ -1,0 +1,70 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.app-sidebar {
+  transition: width 0.2s ease, min-width 0.2s ease, left 0.3s ease;
+}
+
+@media (max-width: 767px) {
+  .app-sidebar {
+    position: fixed;
+    z-index: 50;
+    left: -100%;
+    top: 0;
+    width: 16rem;
+    max-width: 85vw;
+    min-height: 100vh;
+    padding-top: 1rem;
+  }
+  .app-sidebar.open { left: 0; }
+}
+
+@media (min-width: 768px) {
+  .app-sidebar {
+    width: 16rem;
+    min-width: 16rem;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .app-sidebar.collapsed {
+    width: 4.5rem;
+    min-width: 4.5rem;
+  }
+  .app-sidebar.collapsed .nav-label  { opacity: 0; max-width: 0; overflow: hidden; }
+  .app-sidebar.collapsed .nav-icon   { margin-right: 0 !important; }
+  .app-sidebar.collapsed .nav-link   { justify-content: center; }
+  .app-sidebar.collapsed .sidebar-title { opacity: 0; }
+}
+
+.nav-label {
+  transition: opacity 0.15s ease, max-width 0.2s ease;
+  max-width: 12rem;
+  white-space: nowrap;
+}
+
+/* ── Brand logo ────────────────────────────────────────────── */
+.brand-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255,255,255,0.95) url("/s2r2-logo.jpg") center/contain no-repeat;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) { .brand-logo { width: 3rem; height: 3rem; } }
+
+/* ── Theme toggle button ───────────────────────────────────── */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+}
+.theme-toggle-btn:hover { background: rgba(255,255,255,0.24); }
